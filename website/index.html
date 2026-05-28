@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Video Club — Watch videos together</title>
+<meta name="description" content="Watch videos together with friends — YouTube, VK & any site sync">
+<link rel="icon" type="image/svg+xml" href="/fire.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#e8e8e8;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;min-height:100vh;overflow:hidden;position:relative}
+
+.bg-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(16px) brightness(0.3);z-index:0}
+.bg-over{position:absolute;inset:0;background:rgba(0,0,0,.2);z-index:0}
+
+.content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:40px 24px 28px;text-align:center}
+
+.lang-sw{position:absolute;top:18px;right:22px;display:flex;gap:2px}
+.lang-sw span{padding:4px 9px;font-size:11px;font-weight:600;border-radius:4px;cursor:pointer;color:rgba(255,255,255,.3);transition:all .2s;user-select:none}
+.lang-sw span.active{color:#e8e8e8;border:1px solid rgba(255,255,255,.2)}
+.lang-sw span:hover{color:rgba(255,255,255,.6)}
+
+.logo-fire{filter:drop-shadow(0 0 20px rgba(254,65,4,.45));margin-bottom:16px;width:112px;height:auto}
+.title{font-size:46px;font-weight:700;letter-spacing:-.5px;margin-bottom:10px}
+.subtitle{font-size:18px;color:rgba(255,255,255,.75);margin-bottom:38px;max-width:540px;line-height:1.55}
+
+.dl-btn{display:inline-flex;align-items:center;padding:16px 40px;background:#6c5ce7;border-radius:12px;font-size:20px;font-weight:600;color:#fff;text-decoration:none;border:none;box-shadow:0 4px 24px rgba(108,92,231,.35);transition:opacity .2s,transform .1s}
+.dl-btn:hover{opacity:.9}
+.dl-btn:active{transform:scale(.98)}
+.dl-ver{font-size:13px;color:rgba(255,255,255,.4);margin-top:10px}
+
+.steps{display:flex;gap:32px;margin:38px 0}
+.step{text-align:center;max-width:210px}
+.step-num{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);display:inline-flex;align-items:center;justify-content:center;font-size:20px;font-weight:600;color:#6c5ce7;margin-bottom:10px}
+.step-text{font-size:14px;color:rgba(255,255,255,.7);line-height:1.5}
+.step-text em{font-style:normal;color:#fff}
+
+.footer{border-top:1px solid rgba(255,255,255,.06);padding-top:16px;width:100%;display:flex;justify-content:center;gap:22px;font-size:13px;flex-wrap:wrap}
+.footer a{color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.footer a:hover{color:rgba(255,255,255,.7)}
+
+@media(max-width:520px){
+  .steps{flex-direction:column;gap:16px;align-items:center}
+  .title{font-size:30px}
+  .subtitle{font-size:14px}
+  .footer{gap:12px}
+  .logo-fire{width:72px}
+}
+</style>
+</head>
+<body>
+
+<video class="bg-video" autoplay muted loop playsinline>
+<source src="/bg.webm" type="video/webm">
+</video>
+<div class="bg-over"></div>
+
+<div class="content">
+
+<div class="lang-sw" id="lang-sw">
+<span class="active" data-lang="ru">RU</span>
+<span data-lang="en">EN</span>
+<span data-lang="es">ES</span>
+</div>
+
+<img src="/fire.svg" class="logo-fire" alt="Video Club">
+
+<div class="title">Video Club</div>
+<div class="subtitle" id="t-sub">Смотрите видео вместе с друзьями. YouTube, VK и любые сайты — синхронное воспроизведение, встроенный чат.</div>
+
+<a class="dl-btn" id="dl-btn" href="/download/video-club-extension.zip">
+<span id="t-dl">Скачать для Chrome (Desktop)</span>
+</a>
+<div class="dl-ver">v0.5.28.1 (Beta) · .zip · 34 KB</div>
+
+<div class="steps">
+<div class="step">
+<div class="step-num">1</div>
+<div class="step-text" id="t-s1">Откройте <em>Управление расширениями</em> в Google Chrome или любом другом браузере с ядром Chromium</div>
+</div>
+<div class="step">
+<div class="step-num">2</div>
+<div class="step-text" id="t-s2">Включите <em>Режим разработчика</em> (сверху справа в Google Chrome)</div>
+</div>
+<div class="step">
+<div class="step-num">3</div>
+<div class="step-text" id="t-s3">Нажмите <em>Загрузить распакованное расширение</em> и выберите распакованную папку из скаченного архива</div>
+</div>
+</div>
+
+<div class="footer">
+<a href="/privacy" id="t-pp">Политика конфиденциальности</a>
+<a href="/terms" id="t-ts">Условия использования</a>
+<a href="https://t.me/mngrq">Support: @mngrq</a>
+<a href="https://github.com/mngrq/video-club" target="_blank">GitHub</a>
+</div>
+
+</div>
+
+<script>
+const L={
+ru:{sub:'Смотрите видео вместе с друзьями. YouTube, VK и любые сайты — синхронное воспроизведение, встроенный чат.',dl:'Скачать для Chrome (Desktop)',s1:'Откройте <em>Управление расширениями</em> в Google Chrome или любом другом браузере с ядром Chromium',s2:'Включите <em>Режим разработчика</em> (сверху справа в Google Chrome)',s3:'Нажмите <em>Загрузить распакованное расширение</em> и выберите распакованную папку из скаченного архива',pp:'Политика конфиденциальности',ts:'Условия использования'},
+en:{sub:'Watch videos with friends. YouTube, VK and any website — synced playback, built-in chat.',dl:'Download for Chrome (Desktop)',s1:'Open <em>Manage Extensions</em> in Google Chrome or any other Chromium-based browser',s2:'Enable <em>Developer mode</em> (top right in Google Chrome)',s3:'Click <em>Load unpacked</em> and select the unpacked folder from the downloaded archive',pp:'Privacy Policy',ts:'Terms of Service'},
+es:{sub:'Mira vídeos con amigos. YouTube, VK y cualquier sitio — reproducción sincronizada, chat integrado.',dl:'Descargar para Chrome (Desktop)',s1:'Abre <em>Gestionar extensiones</em> en Google Chrome o cualquier otro navegador basado en Chromium',s2:'Activa el <em>Modo desarrollador</em> (arriba a la derecha en Google Chrome)',s3:'Haz clic en <em>Cargar extensión sin empaquetar</em> y selecciona la carpeta descomprimida del archivo descargado',pp:'Política de privacidad',ts:'Términos de servicio'}
+};
+let curLang='ru';
+function setLang(l){
+  curLang=l;
+  document.querySelectorAll('.lang-sw span').forEach(s=>s.classList.toggle('active',s.dataset.lang===l));
+  const t=L[l];if(!t)return;
+  document.getElementById('t-sub').textContent=t.sub;
+  document.getElementById('t-dl').textContent=t.dl;
+  document.getElementById('t-s1').innerHTML=t.s1;
+  document.getElementById('t-s2').innerHTML=t.s2;
+  document.getElementById('t-s3').innerHTML=t.s3;
+  document.getElementById('t-pp').textContent=t.pp;
+  document.getElementById('t-ts').textContent=t.ts;
+  document.getElementById('t-pp').href='/privacy'+(l!=='ru'?'?lang='+l:'');
+  document.getElementById('t-ts').href='/terms'+(l!=='ru'?'?lang='+l:'');
+  try{localStorage.setItem('vc-lang',l)}catch{}
+}
+document.getElementById('lang-sw').addEventListener('click',e=>{
+  const l=e.target.dataset?.lang;if(l)setLang(l);
+});
+try{const s=localStorage.getItem('vc-lang');if(s&&L[s])setLang(s)}catch{}
+</script>
+</body>
+</html>

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Video Club — Watch videos together</title>
+  <link rel="stylesheet" href="side_panel.css">
+</head>
+<body>
+
+  <!-- Экран входа -->
+  <div id="screen-lobby" class="screen active">
+
+    <div class="lang-switcher" id="lang-switcher">
+      <button class="lang-btn active" data-lang="ru">RU</button>
+      <button class="lang-btn" data-lang="en">EN</button>
+      <button class="lang-btn" data-lang="es">ES</button>
+    </div>
+
+    <div class="status-dot" id="ws-status">
+      <span class="dot"></span>
+      <span class="label">Подключение...</span>
+    </div>
+
+    <div class="form-group">
+      <label data-i18n="your_name">Твоё имя</label>
+      <input type="text" id="input-name" data-i18n-placeholder="enter_name" placeholder="Введи имя" maxlength="30" />
+    </div>
+
+    <button id="btn-create" class="btn btn-primary" disabled data-i18n="create_room">Создать комнату</button>
+
+    <div class="divider"><span data-i18n="or">или</span></div>
+
+    <div class="form-group">
+      <label data-i18n="room_code">Код комнаты</label>
+      <input type="text" id="input-code" placeholder="ABCDEF" maxlength="6"
+             style="text-transform: uppercase; letter-spacing: 4px; text-align: center; font-size: 18px;" />
+    </div>
+
+    <button id="btn-join" class="btn btn-secondary" disabled data-i18n="join">Войти</button>
+  </div>
+
+  <!-- Экран комнаты -->
+  <div id="screen-room" class="screen">
+
+    <div class="room-header">
+      <div class="room-code" id="room-code" data-i18n-title="click_to_copy" title="Нажмите чтобы скопировать">——</div>
+      <div class="room-header-spacer"></div>
+      <button id="btn-leave" class="btn-icon" data-i18n-title="leave" title="Выйти">✕</button>
+    </div>
+
+    <!-- Источник (только хост) -->
+    <div class="source-selector" id="source-selector" style="display:none">
+      <button id="btn-src-youtube" class="btn-source active" data-source="youtube">YouTube</button>
+      <button id="btn-src-vk" class="btn-source" data-source="vk">VK Видео</button>
+      <button id="btn-src-web" class="btn-source" data-source="web">Web BETA</button>
+    </div>
+
+    <!-- Текущее видео -->
+    <div class="now-playing" id="now-playing">
+      <div class="now-label" data-i18n="now_playing">Сейчас играет</div>
+      <div class="now-title" id="now-title" data-i18n="nothing_playing">Ничего не воспроизводится</div>
+      <div class="now-meta">
+        <span class="now-hint" id="now-hint" data-i18n="open_youtube_hint">Откройте YouTube и начните смотреть видео</span>
+        <span class="now-time" id="now-time"></span>
+      </div>
+      <button id="btn-return-video" class="btn btn-accent" style="display:none; margin-top:8px;" data-i18n="return_to_video">
+        ▶ Вернуться к просмотру
+      </button>
+      <button id="btn-web-permission" class="btn btn-web-perm" style="display:none; margin-top:8px;" data-i18n="allow_web_mode">
+        🌐 Разрешить режим Web
+      </button>
+    </div>
+
+    <!-- Пользователи -->
+    <div class="section-label" data-i18n="members">Участники</div>
+    <div class="users-list" id="users-list"></div>
+
+    <!-- Чат -->
+    <div class="section-header">
+      <span class="section-label" data-i18n="chat">Чат</span>
+      <span class="section-link" id="btn-logs" data-i18n-title="copy_debug_logs" title="Скопировать логи диагностики" data-i18n="logs">ЛОГИ</span>
+    </div>
+    <div class="chat-box" id="chat-box"></div>
+    <div class="chat-presets" id="chat-presets">
+      <button class="preset" data-preset-key="pause">Поставь на паузу</button>
+      <button class="preset" data-preset-key="play">Запусти</button>
+      <button class="preset" data-preset-key="wait">Подожди</button>
+      <button class="preset" data-preset-key="not_synced">Не синхронизировалось</button>
+      <button class="preset" data-preset-key="not_working">Не работает</button>
+      <button class="preset" data-preset-key="laugh">😂😂😂</button>
+    </div>
+    <div class="chat-input-row">
+      <input type="text" id="input-chat" data-i18n-placeholder="message_placeholder" placeholder="Сообщение..." maxlength="500" />
+      <button id="btn-send" class="btn-icon">➤</button>
+    </div>
+
+  </div>
+
+  <script src="side_panel.js"></script>
+</body>
+</html>

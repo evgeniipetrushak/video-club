@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terms of Service — Video Club</title>
+<link rel="icon" type="image/svg+xml" href="/fire.svg">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0a0a0a;color:#ccc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;line-height:1.7;font-size:15px}
+.wrap{max-width:640px;margin:0 auto;padding:48px 24px}
+a{color:#a29bfe;text-decoration:none}a:hover{color:#6c5ce7}
+h1{color:#e8e8e8;font-size:24px;font-weight:700;margin-bottom:8px}
+h2{color:#e8e8e8;font-size:17px;font-weight:600;margin:28px 0 8px}
+.upd{font-size:12px;color:#555;margin-bottom:32px}
+.back{display:inline-block;margin-bottom:24px;font-size:14px;color:#888}.back:hover{color:#e8e8e8}
+p{margin-bottom:12px;color:#aaa}
+ul{margin:0 0 12px 20px;color:#aaa}li{margin-bottom:4px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<a href="/" class="back" id="back">← Video Club</a>
+<h1 id="h1">Terms of Service</h1>
+<div class="upd" id="upd">Last updated: May 28, 2026</div>
+<div id="body-content"></div>
+</div>
+<script>
+const TS={
+ru:{back:'← Video Club',h1:'Условия использования',upd:'Обновлено: 28 мая 2026',body:`
+<p>Используя Video Club, вы соглашаетесь с этими условиями. Если не согласны — пожалуйста, не используйте расширение.</p>
+<h2>Описание сервиса</h2>
+<p>Video Club — бесплатное расширение Chrome для совместного просмотра видео в реальном времени. Синхронизирует воспроизведение YouTube, VK Видео и других сайтов между участниками комнаты.</p>
+<h2>Бета-версия</h2>
+<p>Расширение находится в стадии бета-тестирования. Оно предоставляется «как есть», без каких-либо гарантий. Функции могут измениться или быть удалены без предварительного уведомления.</p>
+<h2>Допустимое использование</h2>
+<p>Вы обязуетесь не:</p>
+<ul>
+<li>Использовать расширение для преследования или причинения вреда другим пользователям.</li>
+<li>Пытаться нарушить работу сервера синхронизации.</li>
+<li>Использовать расширение для любой незаконной деятельности.</li>
+<li>Отправлять спам, оскорбительный или незаконный контент через чат.</li>
+</ul>
+<h2>Ответственность за контент</h2>
+<p>Расширение не размещает и не предоставляет видеоконтент. Пользователи сами выбирают, что смотреть на сторонних платформах. Вы несёте ответственность за соблюдение условий использования этих платформ.</p>
+<h2>Без регистрации</h2>
+<p>Расширение не требует регистрации или аккаунта. Доступ к комнате контролируется только 6-символьным кодом.</p>
+<h2>Доступность</h2>
+<p>Мы не гарантируем доступность сервера синхронизации. Сервис может быть временно или окончательно прекращён в любое время.</p>
+<h2>Ограничение ответственности</h2>
+<p>Разработчики Video Club не несут ответственности за любые косвенные, случайные или последующие убытки, связанные с использованием расширения.</p>
+<h2>Интеллектуальная собственность</h2>
+<p>Название Video Club, логотип и исходный код являются собственностью их авторов. Расширение распространяется для личного, некоммерческого использования.</p>
+<h2>Изменения условий</h2>
+<p>Мы оставляем за собой право изменять эти условия. Продолжение использования расширения после изменений означает согласие с новыми условиями.</p>
+<h2>Контакты</h2>
+<p>Вопросы? Telegram: <a href="https://t.me/mngrq">@mngrq</a></p>`},
+en:{back:'← Video Club',h1:'Terms of Service',upd:'Last updated: May 28, 2026',body:`
+<p>By using Video Club, you agree to these terms. If you do not agree, please do not use the Extension.</p>
+<h2>Description</h2>
+<p>Video Club is a free Chrome extension for real-time synchronized video watching. It syncs YouTube, VK Video, and other websites between room participants.</p>
+<h2>Beta software</h2>
+<p>The Extension is in beta. It is provided "as is" without warranty. Features may change or be removed without notice.</p>
+<h2>Acceptable use</h2>
+<p>You agree not to:</p>
+<ul>
+<li>Use the Extension to harass or harm other users.</li>
+<li>Attempt to disrupt the synchronization server.</li>
+<li>Use the Extension for illegal activity.</li>
+<li>Send spam, offensive, or illegal content through chat.</li>
+</ul>
+<h2>Content responsibility</h2>
+<p>The Extension does not host or provide video content. Users choose what to watch on third-party platforms. You are responsible for complying with those platforms' terms.</p>
+<h2>No account required</h2>
+<p>The Extension does not require registration. Room access is controlled by a 6-character code.</p>
+<h2>Availability</h2>
+<p>We make no guarantees about server availability. The service may be discontinued at any time.</p>
+<h2>Limitation of liability</h2>
+<p>Developers of Video Club shall not be liable for any indirect, incidental, or consequential damages from use of the Extension.</p>
+<h2>Intellectual property</h2>
+<p>The Video Club name, logo, and source code are the property of their authors. The Extension is for personal, non-commercial use.</p>
+<h2>Changes</h2>
+<p>We may modify these terms. Continued use after changes constitutes acceptance.</p>
+<h2>Contact</h2>
+<p>Questions? Telegram: <a href="https://t.me/mngrq">@mngrq</a></p>`},
+es:{back:'← Video Club',h1:'Términos de servicio',upd:'Última actualización: 28 de mayo de 2026',body:`
+<p>Al usar Video Club, aceptas estos términos. Si no estás de acuerdo, no uses la extensión.</p>
+<h2>Descripción</h2>
+<p>Video Club es una extensión gratuita de Chrome para ver vídeos sincronizados en tiempo real con YouTube, VK Video y otros sitios.</p>
+<h2>Software beta</h2>
+<p>La extensión está en fase beta. Se proporciona "tal cual" sin garantías. Las funciones pueden cambiar o eliminarse sin previo aviso.</p>
+<h2>Uso aceptable</h2>
+<p>Te comprometes a no:</p>
+<ul>
+<li>Usar la extensión para acosar o dañar a otros usuarios.</li>
+<li>Intentar interrumpir el servidor de sincronización.</li>
+<li>Usar la extensión para actividades ilegales.</li>
+<li>Enviar spam, contenido ofensivo o ilegal por el chat.</li>
+</ul>
+<h2>Responsabilidad del contenido</h2>
+<p>La extensión no aloja ni proporciona contenido de vídeo. Los usuarios eligen qué ver en plataformas de terceros.</p>
+<h2>Sin registro</h2>
+<p>La extensión no requiere registro. El acceso a la sala se controla con un código de 6 caracteres.</p>
+<h2>Disponibilidad</h2>
+<p>No garantizamos la disponibilidad del servidor. El servicio puede interrumpirse en cualquier momento.</p>
+<h2>Limitación de responsabilidad</h2>
+<p>Los desarrolladores no serán responsables de daños indirectos, incidentales o consecuentes derivados del uso de la extensión.</p>
+<h2>Propiedad intelectual</h2>
+<p>El nombre, logotipo y código fuente de Video Club son propiedad de sus autores. La extensión es para uso personal y no comercial.</p>
+<h2>Cambios</h2>
+<p>Podemos modificar estos términos. El uso continuado implica aceptación.</p>
+<h2>Contacto</h2>
+<p>¿Preguntas? Telegram: <a href="https://t.me/mngrq">@mngrq</a></p>`}
+};
+const p=new URLSearchParams(location.search);
+let lang=p.get('lang')||'ru';
+try{const s=localStorage.getItem('vc-lang');if(s)lang=s}catch{}
+if(!TS[lang])lang='ru';
+const t=TS[lang];
+document.getElementById('back').textContent=t.back;
+document.getElementById('h1').textContent=t.h1;
+document.getElementById('upd').textContent=t.upd;
+document.getElementById('body-content').innerHTML=t.body;
+</script>
+</body>
+</html>
